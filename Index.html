@@ -1,0 +1,1145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dawood Ibrahim | Creative Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080b16;
+    --card: rgba(255,255,255,.045);
+    --blue: #6c8cff;
+    --purple: #a879ff;
+    --white: #f5f6ff;
+    --muted: #9ca5bc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    filter: blur(180px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background: #365dff;
+    opacity: .15;
+    top: -200px;
+    right: -200px;
+}
+
+body::after {
+    background: #933cff;
+    opacity: .12;
+    bottom: -200px;
+    left: -200px;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    padding: 90px 0;
+    scroll-margin-top: 100px;
+}
+
+.section-title {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -1.5px;
+}
+
+.section-title span {
+    background: linear-gradient(90deg,var(--blue),var(--purple));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 40px;
+    font-size: 14px;
+}
+
+.glass {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 18px;
+    backdrop-filter: blur(15px);
+    transition: .35s;
+}
+
+.glass:hover {
+    border-color: rgba(108,140,255,.5);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary {
+    background: linear-gradient(100deg,#557dff,#9d6dff);
+    color: white;
+    box-shadow: 0 8px 30px rgba(92,110,255,.25);
+}
+
+.secondary {
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.15);
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,11,22,.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+nav {
+    min-height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* PORTFOLIO DROPDOWN */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -15px;
+    min-width: 195px;
+    padding: 10px;
+    list-style: none;
+    background: rgba(15,21,40,.98);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.4);
+    padding-top: 15px;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.dropdown-menu li a:hover {
+    background: rgba(108,140,255,.15);
+    color: #a9baff;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 17px;
+    border: 1px solid rgba(108,140,255,.4);
+    border-radius: 30px;
+    background: rgba(108,140,255,.08);
+    color: #a9baff;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(48px,8vw,85px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -5px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,#7097ff,#bd8aff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: 22px;
+    color: #b7bfd5;
+    margin: 20px 0;
+    font-weight: 500;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 25px;
+}
+
+.about-card {
+    padding: 35px;
+}
+
+.about-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.stat {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat h3 {
+    font-size: 34px;
+    color: var(--blue);
+}
+
+.stat p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    padding: 25px 20px;
+}
+
+.skill-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.tool {
+    padding: 10px 18px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.04);
+    border-radius: 8px;
+    font-size: 12px;
+    color: #c8d0e7;
+}
+
+/* GALLERY */
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.portfolio-item {
+    overflow: hidden;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+    transition: .5s;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.06);
+}
+
+.portfolio-info {
+    padding: 20px;
+}
+
+.category {
+    color: #9caeff;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.portfolio-info h3 {
+    font-size: 16px;
+    margin: 6px 0;
+}
+
+.portfolio-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* VIDEO SHOWCASE */
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.video-card {
+    overflow: hidden;
+}
+
+.video-card video {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    background: #000;
+}
+
+.video-info {
+    padding: 20px;
+}
+
+.video-info h3 {
+    font-size: 16px;
+}
+
+.video-info p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* EXPERIENCE */
+
+.timeline {
+    border-left: 2px solid rgba(108,140,255,.4);
+    padding-left: 35px;
+    margin-left: 10px;
+}
+
+.job {
+    position: relative;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.job::before {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--blue);
+    left: -43px;
+    top: 38px;
+    box-shadow: 0 0 15px var(--blue);
+}
+
+.job h3 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.job h4 {
+    color: var(--blue);
+    font-size: 13px;
+}
+
+.job .date {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 10px 0 18px;
+}
+
+.job ul {
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.job li {
+    margin-bottom: 8px;
+}
+
+/* EDUCATION */
+
+.edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.edu-card {
+    padding: 30px;
+}
+
+.edu-card .year {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.edu-card h3 {
+    font-size: 18px;
+    margin: 12px 0 5px;
+}
+
+.edu-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* LANGUAGES */
+
+.languages {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.language {
+    padding: 15px 28px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* CONTACT */
+
+.contact-box {
+    padding: 55px 35px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgba(82,116,255,.13),
+        rgba(166,106,255,.12)
+    );
+}
+
+.contact-box h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.contact-links a {
+    text-decoration: none;
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* WHATSAPP */
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 999;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 30px rgba(37,211,102,.3);
+    transition: .3s;
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-5px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+}
+
+@media(max-width:600px) {
+    .container {
+        width: 90%;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    nav {
+        flex-direction: column;
+        padding: 15px 0;
+        gap: 12px;
+    }
+
+    .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 10px;
+        gap: 20px;
+    }
+
+    .dropdown-menu {
+        position: fixed;
+        top: 105px;
+        left: auto;
+        right: 10px;
+        width: 190px;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+        letter-spacing: -3px;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .skills-grid,
+    .portfolio-grid,
+    .video-grid,
+    .edu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-item img {
+        height: 240px;
+    }
+
+    .about-card {
+        padding: 25px;
+    }
+
+    .job {
+        padding: 22px;
+    }
+
+    .contact-box h2 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="container">
+<nav>
+
+<div class="logo">DAWOOD<span>.</span></div>
+
+<ul class="nav-links">
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#skills">SKILLS</a></li>
+
+    <li class="dropdown">
+        <a href="#graphic-design">PORTFOLIO ▾</a>
+
+        <ul class="dropdown-menu">
+            <li><a href="#graphic-design">Graphic Design</a></li>
+            <li><a href="#video-editing">Video Editing</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#experience">EXPERIENCE</a></li>
+    <li><a href="#education">EDUCATION</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+</ul>
+
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+
+<span class="tag">AVAILABLE FOR OPPORTUNITIES · DUBAI, UAE</span>
+
+<h1>DAWOOD<br><span>IBRAHIM.</span></h1>
+
+<h2>Social Media Executive | Digital Marketing</h2>
+
+<p>
+Creative digital professional passionate about social media,
+visual storytelling, content creation, photography,
+videography and digital marketing. I help brands build
+their identity and connect with audiences through engaging
+digital experiences.
+</p>
+
+<div class="buttons">
+<a href="#contact" class="btn primary">LET'S CONNECT ↗</a>
+
+<a href="Dawood - Social Media Executive.pdf"
+class="btn secondary" download>
+↓ DOWNLOAD MY CV
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+<h2 class="section-title">ABOUT <span>ME.</span></h2>
+
+<p class="section-subtitle">
+A little introduction about my professional journey.
+</p>
+
+<div class="about-grid">
+
+<div class="glass about-card">
+<p>
+Creative and results-driven Social Media Executive with
+experience in content creation, video editing, graphic
+design, social media management and Meta Ads.
+<br><br>
+Experienced in developing engaging content, promoting
+brands and improving audience engagement through
+effective digital marketing strategies.
+<br><br>
+Proficient in Adobe Photoshop, Illustrator, Canva,
+CapCut and Meta Ads Manager, with a strong interest
+in creative storytelling and brand development.
+</p>
+</div>
+
+<div class="stats">
+<div class="glass stat">
+<h3>3+</h3>
+<p>Years of Creative Experience</p>
+</div>
+
+<div class="glass stat">
+<h3>03</h3>
+<p>Professional Organizations</p>
+</div>
+
+<div class="glass stat">
+<h3>360°</h3>
+<p>Creative Skills</p>
+</div>
+
+<div class="glass stat">
+<h3>UAE</h3>
+<p>Based in Dubai</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+<h2 class="section-title">MY <span>EXPERTISE.</span></h2>
+
+<p class="section-subtitle">
+Creative skills that bring ideas to life.
+</p>
+
+<div class="skills-grid">
+
+<div class="glass skill-card">
+<div class="skill-icon">📱</div>
+<h3>Social Media Management</h3>
+<p>Account management, scheduling, engagement and brand consistency.</p>
+</div>
+
+<div class="glass skill-card">
+<div class="skill-icon">🎯</div>
+<h3>Digital Marketing</h3>
+<p>Digital promotions, Meta Ads and campaign management.</p>
+</div>
+
+<div class="glass skill-card">
+<div class="skill-icon">🎨</div>
+<h3>Graphic Design</h3>
+<p>Posters, banners, branding and promotional creatives.</p>
+</div>
+
+<div class="glass skill-card">
+<div class="skill-icon">🎬</div>
+<h3>Video Editing</h3>
+<p>Reels, promotional videos and short-form content.</p>
+</div>
+
+<div class="glass skill-card">
+<div class="skill-icon">📸</div>
+<h3>Photography</h3>
+<p>Creative photography and visual content production.</p>
+</div>
+
+<div class="glass skill-card">
+<div class="skill-icon">🎥</div>
+<h3>Videography</h3>
+<p>Video shooting, event coverage and storytelling.</p>
+</div>
+
+<div class="glass skill-card">
+<div class="skill-icon">💡</div>
+<h3>Content Strategy</h3>
+<p>Content planning, creative concepts and promotions.</p>
+</div>
+
+<div class="glass skill-card">
+<div class="skill-icon">🚀</div>
+<h3>Brand Promotion</h3>
+<p>Brand visibility, audience engagement and growth.</p>
+</div>
+
+</div>
+
+<h3 style="margin-top:45px;">TOOLS & TECHNOLOGIES</h3>
+
+<div class="tools">
+<span class="tool">Adobe Photoshop</span>
+<span class="tool">Adobe Illustrator</span>
+<span class="tool">Canva</span>
+<span class="tool">CapCut</span>
+<span class="tool">Meta Ads Manager</span>
+<span class="tool">MS Office</span>
+<span class="tool">Adobe Captivate</span>
+</div>
+
+</div>
+</section>
+
+<!-- GRAPHIC DESIGN PORTFOLIO -->
+
+<section id="graphic-design">
+<div class="container">
+
+<h2 class="section-title">GRAPHIC <span>DESIGN.</span></h2>
+
+<p class="section-subtitle">
+Posters, banners, branding and social media creatives.
+A selection of my design projects.
+</p>
+</div>
+
+<div style="text-align:center;margin-top:35px;">
+<a href="https://www.behance.net/dawoodibrahim9"
+target="_blank" rel="noopener"
+class="btn primary">
+VIEW ON BEHANCE ↗
+</a>
+</div>
+
+</div>
+</section>
+
+<!-- VIDEO EDITING PORTFOLIO -->
+
+<section id="video-editing">
+<div class="container">
+
+<h2 class="section-title">VIDEO <span>EDITING.</span></h2>
+
+<p class="section-subtitle">
+Capturing moments, creating stories and bringing
+visuals to life.
+</p>
+
+<div class="video-grid">
+
+<div class="glass video-card">
+<video controls preload="metadata" poster="images/video-thumbnail-1.jpg">
+<source src="videos/school-events.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+<div class="video-info">
+<h3>School Events & Activities</h3>
+<p>Videography · Editing · Storytelling</p>
+</div>
+</div>
+
+<div class="glass video-card">
+<video controls preload="metadata" poster="images/video-thumbnail-2.jpg">
+<source src="videos/promotional-reels.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+<div class="video-info">
+<h3>Promotional Reels</h3>
+<p>Content Creation · Video Editing</p>
+</div>
+</div>
+
+<div class="glass video-card">
+<video controls preload="metadata" poster="images/video-thumbnail-3.jpg">
+<source src="videos/automobile-reels.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+<div class="video-info">
+<h3>Automobile Showcases</h3>
+<p>Product Videography · Editing</p>
+</div>
+</div>
+
+<div class="glass video-card">
+<video controls preload="metadata" poster="images/video-thumbnail-4.jpg">
+<source src="videos/creative-videos.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+<div class="video-info">
+<h3>Creative Video Projects</h3>
+<p>Photography · Videography · Editing</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WORK EXPERIENCE -->
+
+<section id="experience">
+<div class="container">
+
+<h2 class="section-title">WORK <span>EXPERIENCE.</span></h2>
+
+<p class="section-subtitle">
+My professional journey and creative contributions.
+</p>
+
+<div class="timeline">
+
+<div class="glass job">
+<h3>Social Media Executive</h3>
+<h4>RMS International School · Panagudi, Tamil Nadu</h4>
+<div class="date">December 2024 – October 2026</div>
+<ul>
+<li>Created, filmed, edited and published videos, Reels and promotional content highlighting school activities, events and campus life.</li>
+<li>Planned and managed targeted Facebook and Instagram advertising campaigns to increase brand awareness and admission inquiries.</li>
+<li>Managed social media accounts, content calendars, regular posting and audience engagement.</li>
+<li>Designed posters, banners and promotional creatives using Photoshop, Illustrator and Canva.</li>
+<li>Developed digital campaigns to promote school events, programs and admission activities.</li>
+</ul>
+</div>
+
+<div class="glass job">
+<h3>Graphic Designer | Social Media Coordinator</h3>
+<h4>Bimbam eLearning · Tamil Nadu</h4>
+<div class="date">February 2023 – February 2024</div>
+<ul>
+<li>Designed social media posters, brochures and promotional materials.</li>
+<li>Managed clients' social media accounts, including content creation, scheduling and audience engagement.</li>
+<li>Developed interactive children's eLearning modules using Adobe Captivate (DIGIKIDZ project).</li>
+<li>Collaborated with teams to create engaging digital learning content, animations and assessments.</li>
+<li>Performed quality checks to ensure eLearning functionality and usability.</li>
+</ul>
+</div>
+
+<div class="glass job">
+<h3>Graphic Designer | Social Media Coordinator</h3>
+<h4>New Car Seat Covers · Tamil Nadu</h4>
+<div class="date">January 2022 – February 2023</div>
+<ul>
+<li>Designed and published social media posters and promotional content for automobile accessories and interior services.</li>
+<li>Shot, edited and published Reels showcasing customised seat covers, installations and completed projects.</li>
+<li>Managed social media accounts, scheduled content and engaged audiences.</li>
+<li>Responded to customer inquiries and promoted products and services to increase brand visibility.</li>
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container">
+
+<h2 class="section-title">EDUCATION & <span>QUALIFICATIONS.</span></h2>
+
+<p class="section-subtitle">
+My academic background and professional learning.
+</p>
+
+<div class="edu-grid">
+
+<div class="glass edu-card">
+<span class="year">2017 – 2020</span>
+<h3>Bachelor of Science</h3>
+<p>Information Technology</p>
+<p style="margin-top:12px;">
+Sadakathullah Appa College<br>
+Tirunelveli, Tamil Nadu, India
+</p>
+</div>
+
+<div class="glass edu-card">
+<span class="year">SEPTEMBER 2021</span>
+<h3>Advanced Digital Marketing</h3>
+<p>Professional Certification</p>
+<p style="margin-top:12px;">
+FITA Academy<br>
+Chennai, Tamil Nadu, India
+</p>
+</div>
+
+</div>
+
+<h3 style="margin:40px 0 20px;">LANGUAGES</h3>
+
+<div class="languages">
+<div class="glass language">English</div>
+<div class="glass language">Tamil</div>
+<div class="glass language">Malayalam</div>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+<div class="glass contact-box">
+
+<span class="tag">LET'S WORK TOGETHER</span>
+
+<h2>Have a Project in Mind?</h2>
+
+<p>
+Looking for creative opportunities in Digital Marketing,
+Social Media Management and Content Creation.
+Let's connect and create something amazing.
+</p>
+
+<div class="contact-links">
+
+<a href="mailto:dawoodibrahim0699@gmail.com">
+✉ Email Me
+</a>
+
+<a href="tel:+971544140122">
+☎ Call Me
+</a>
+
+<a href="https://www.behance.net/dawoodibrahim9"
+target="_blank" rel="noopener">
+Behance ↗
+</a>
+
+<a href="https://wa.me/971544140122"
+target="_blank" rel="noopener">
+WhatsApp ↗
+</a>
+
+</div>
+
+<p style="margin-top:25px;margin-bottom:0;">
+Dubai, United Arab Emirates
+</p>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+© 2026 Dawood Ibrahim. All Rights Reserved.
+<br>
+Designed with Creativity & Passion.
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+
+<a class="whatsapp-float"
+href="https://wa.me/971544140122?text=Hello%20Dawood%2C%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20job%20opportunity."
+target="_blank"
+rel="noopener">
+WhatsApp ↗
+</a>
+
+</body>
+</html>
