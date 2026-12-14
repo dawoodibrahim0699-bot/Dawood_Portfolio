@@ -223,7 +223,44 @@ nav {
 }
 
 .hero-content {
-    max-width: 800px;
+    --hero-portrait-size: clamp(280px, 32vw, 420px);
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.hero-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 28px;
+    max-width: calc(100% - var(--hero-portrait-size) - 48px);
+}
+
+.portrait-frame {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: var(--hero-portrait-size);
+    height: var(--hero-portrait-size);
+    flex: 0 0 var(--hero-portrait-size);
+    overflow: hidden;
+    border-radius: 50%;
+    border: 3px solid rgba(169,186,255,.78);
+    box-shadow:
+        0 0 0 12px rgba(108,140,255,.07),
+        0 0 75px rgba(108,140,255,.2),
+        0 22px 65px rgba(0,0,0,.4);
+    background: #151a2b;
+    transform: translateY(-50%);
+}
+
+.portrait-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 50% 28%;
 }
 
 .tag {
@@ -252,6 +289,7 @@ nav {
 }
 
 .hero h2 {
+    max-width: calc(100% - var(--hero-portrait-size) - 48px);
     font-size: 22px;
     color: #b7bfd5;
     margin: 20px 0;
@@ -260,7 +298,7 @@ nav {
 
 .hero p {
     color: var(--muted);
-    max-width: 650px;
+    max-width: min(650px, calc(100% - var(--hero-portrait-size) - 48px));
     font-size: 14px;
     margin-bottom: 30px;
 }
@@ -269,13 +307,14 @@ nav {
     display: flex;
     gap: 13px;
     flex-wrap: wrap;
+    max-width: calc(100% - var(--hero-portrait-size) - 48px);
 }
 
 /* ABOUT */
 
 .about-grid {
     display: grid;
-    grid-template-columns: 1.3fr .7fr;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
     gap: 25px;
 }
 
@@ -315,7 +354,7 @@ nav {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
 }
 
@@ -358,7 +397,7 @@ nav {
 
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
 }
 
@@ -399,11 +438,56 @@ nav {
     font-size: 12px;
 }
 
+.behance-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 42px;
+}
+
+.behance-copy .section-subtitle {
+    margin-bottom: 26px;
+}
+
+.behance-project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.behance-project {
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.behance-project img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    transition: .35s;
+}
+
+.behance-project:hover img {
+    transform: scale(1.05);
+}
+
+.behance-project span {
+    display: block;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
 /* VIDEO SHOWCASE */
 
 .video-grid {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
 }
 
@@ -413,9 +497,11 @@ nav {
 
 .video-card video {
     width: 100%;
-    aspect-ratio: 16/9;
+    max-width: 360px;
+    aspect-ratio: 9/16;
     object-fit: cover;
     display: block;
+    margin: 0 auto;
     background: #000;
 }
 
@@ -488,7 +574,7 @@ nav {
 
 .edu-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -601,7 +687,12 @@ footer {
 
 @media(max-width:850px) {
     .skills-grid {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .behance-showcase {
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
     .about-grid {
@@ -609,7 +700,7 @@ footer {
     }
 
     .portfolio-grid {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .nav-links {
@@ -617,17 +708,27 @@ footer {
     }
 }
 
-@media(max-width:600px) {
-    .container {
-        width: 90%;
+@media(min-width:681px) and (max-width:1100px) {
+    .hero-content {
+        --hero-portrait-size: clamp(220px, 28vw, 320px);
     }
 
-    section {
-        padding: 70px 0;
+    .hero-title-row,
+    .hero h2,
+    .hero p,
+    .hero .buttons {
+        max-width: calc(100% - var(--hero-portrait-size) - 32px);
     }
 
+    .hero h2 {
+        font-size: clamp(18px, 2vw, 21px);
+    }
+}
+
+@media(max-width:680px) {
     nav {
         flex-direction: column;
+        align-items: flex-start;
         padding: 15px 0;
         gap: 12px;
     }
@@ -648,13 +749,61 @@ footer {
         width: 190px;
     }
 
+    .hero-title-row,
+    .hero h2,
+    .hero p,
+    .hero .buttons {
+        max-width: none;
+    }
+
+    .hero-title-row {
+        justify-content: space-between;
+    }
+
+    .portrait-frame {
+        position: static;
+        width: 96px;
+        height: 96px;
+        flex-basis: 96px;
+        transform: none;
+    }
+}
+
+@media(max-width:600px) {
+    .container {
+        width: 90%;
+    }
+
+    .behance-project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    section {
+        padding: 70px 0;
+        scroll-margin-top: 125px;
+    }
+
     .hero {
         min-height: 570px;
     }
 
     .hero h1 {
-        font-size: 52px;
-        letter-spacing: -3px;
+        font-size: clamp(36px, 9.5vw, 52px);
+        letter-spacing: -2.5px;
+    }
+
+    .hero-title-row {
+        gap: 16px;
+    }
+
+    .portrait-frame {
+        width: 96px;
+        height: 96px;
+        flex-basis: 96px;
+        border-width: 2px;
+        box-shadow:
+            0 0 0 6px rgba(108,140,255,.07),
+            0 12px 28px rgba(0,0,0,.28);
     }
 
     .hero h2 {
@@ -687,6 +836,30 @@ footer {
     .contact-box h2 {
         font-size: 27px;
     }
+
+    body::before,
+    body::after {
+        width: 320px;
+        height: 320px;
+        filter: blur(120px);
+    }
+}
+
+@media(max-width:360px) {
+    .hero-title-row {
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+        letter-spacing: -2px;
+    }
+
+    .portrait-frame {
+        width: 78px;
+        height: 78px;
+        flex-basis: 78px;
+    }
 }
 </style>
 </head>
@@ -707,7 +880,7 @@ footer {
     <li><a href="#skills">SKILLS</a></li>
 
     <li class="dropdown">
-        <a href="#graphic-design">PORTFOLIO ▾</a>
+        <a href="#graphic-design">WORKS ▾</a>
 
         <ul class="dropdown-menu">
             <li><a href="#graphic-design">Graphic Design</a></li>
@@ -732,7 +905,12 @@ footer {
 
 <span class="tag">AVAILABLE FOR OPPORTUNITIES · DUBAI, UAE</span>
 
-<h1>DAWOOD<br><span>IBRAHIM.</span></h1>
+<div class="hero-title-row">
+    <h1>DAWOOD<br><span>IBRAHIM.</span></h1>
+    <div class="portrait-frame">
+        <img src="Dawood.PNG" alt="Portrait of Dawood Ibrahim">
+    </div>
+</div>
 
 <h2>Social Media Executive | Digital Marketing</h2>
 
@@ -748,7 +926,7 @@ digital experiences.
 <a href="#contact" class="btn primary">LET'S CONNECT ↗</a>
 
 <a href="Dawood - Social Media Executive.pdf"
-class="btn secondary" download>
+class="btn secondary" download="Dawood Ibrahim - CV.pdf">
 ↓ DOWNLOAD MY CV
 </a>
 </div>
@@ -895,20 +1073,69 @@ Creative skills that bring ideas to life.
 <section id="graphic-design">
 <div class="container">
 
-<h2 class="section-title">GRAPHIC <span>DESIGN.</span></h2>
+<div class="behance-showcase">
+    <div class="behance-copy">
+        <h2 class="section-title">GRAPHIC <span>DESIGN.</span></h2>
+        <p class="section-subtitle">
+            Posters, banners, branding and social media creatives.
+            A selection of my design projects.
+        </p>
+        <a href="https://www.behance.net/dawoodibrahim9"
+        target="_blank" rel="noopener"
+        class="btn primary">
+        VIEW ON BEHANCE ↗
+        </a>
+    </div>
 
-<p class="section-subtitle">
-Posters, banners, branding and social media creatives.
-A selection of my design projects.
-</p>
-</div>
+    <div class="behance-project-grid">
+        <a class="glass behance-project"
+        href="https://www.behance.net/gallery/259064339/Social-Media-Posters-New-Car-Seat-Covers"
+        target="_blank" rel="noopener">
+            <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/60fd30259064339.Y3JvcCw0MTY3LDMyNTksMCw0NTM.jpg"
+            alt="Social Media Posters - New Car Seat Covers" loading="lazy">
+            <span>Social Media Posters - New Car Seat Covers</span>
+        </a>
 
-<div style="text-align:center;margin-top:35px;">
-<a href="https://www.behance.net/dawoodibrahim9"
-target="_blank" rel="noopener"
-class="btn primary">
-VIEW ON BEHANCE ↗
-</a>
+        <a class="glass behance-project"
+        href="https://www.behance.net/gallery/198261039/SOCIAL-MEDIA-POSTERS-RAAJ-MILK-DAIRY-PRODUCTS"
+        target="_blank" rel="noopener">
+            <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/194182198261039.Y3JvcCwxMDgwLDg0NCwwLDIzMg.jpg"
+            alt="Social Media Posters - Raaj Milk Dairy Products" loading="lazy">
+            <span>Social Media Posters - Raaj Milk Dairy Products</span>
+        </a>
+
+        <a class="glass behance-project"
+        href="https://www.behance.net/gallery/202826397/BROCHURE-BIMBAM-ANIMATION-STUDIO"
+        target="_blank" rel="noopener">
+            <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/ec1fd4202826397.Y3JvcCwzODM1LDMwMDAsODUsMA.jpg"
+            alt="Brochure - Bimbam Animation Studio" loading="lazy">
+            <span>Brochure - Bimbam Animation Studio</span>
+        </a>
+
+        <a class="glass behance-project"
+        href="https://www.behance.net/gallery/202932617/BUSINESS-CARDS"
+        target="_blank" rel="noopener">
+            <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/c993af202932617.Y3JvcCwzNjAwLDI4MTUsMCwxOTY.jpg"
+            alt="Business Cards" loading="lazy">
+            <span>Business Cards</span>
+        </a>
+
+        <a class="glass behance-project"
+        href="https://www.behance.net/gallery/202781097/SOCIAL-MEDIA-POSTERS-MGM-EDIBLE-OILS"
+        target="_blank" rel="noopener">
+            <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/a50837202781097.Y3JvcCw0NTAwLDM1MTksMCw2Ng.jpg"
+            alt="Social Media Posters - MGM Edible Oils" loading="lazy">
+            <span>Social Media Posters - MGM Edible Oils</span>
+        </a>
+
+        <a class="glass behance-project"
+        href="https://www.behance.net/gallery/202851219/BROCHURE-BIMBAM-E-LEARNING"
+        target="_blank" rel="noopener">
+            <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/329e66202851219.Y3JvcCwxNDAwLDEwOTUsMCwzMjU.jpg"
+            alt="Brochure - Bimbam E Learning" loading="lazy">
+            <span>Brochure - Bimbam E Learning</span>
+        </a>
+    </div>
 </div>
 
 </div>
@@ -929,8 +1156,8 @@ visuals to life.
 <div class="video-grid">
 
 <div class="glass video-card">
-<video controls preload="metadata" poster="images/video-thumbnail-1.jpg">
-<source src="videos/school-events.mp4" type="video/mp4">
+<video controls preload="metadata">
+<source src="V1.mp4" type="video/mp4">
 Your browser does not support video.
 </video>
 <div class="video-info">
@@ -940,8 +1167,8 @@ Your browser does not support video.
 </div>
 
 <div class="glass video-card">
-<video controls preload="metadata" poster="images/video-thumbnail-2.jpg">
-<source src="videos/promotional-reels.mp4" type="video/mp4">
+<video controls preload="metadata">
+<source src="V2.mp4" type="video/mp4">
 Your browser does not support video.
 </video>
 <div class="video-info">
@@ -951,8 +1178,8 @@ Your browser does not support video.
 </div>
 
 <div class="glass video-card">
-<video controls preload="metadata" poster="images/video-thumbnail-3.jpg">
-<source src="videos/automobile-reels.mp4" type="video/mp4">
+<video controls preload="metadata">
+<source src="V3.mp4" type="video/mp4">
 Your browser does not support video.
 </video>
 <div class="video-info">
@@ -962,8 +1189,8 @@ Your browser does not support video.
 </div>
 
 <div class="glass video-card">
-<video controls preload="metadata" poster="images/video-thumbnail-4.jpg">
-<source src="videos/creative-videos.mp4" type="video/mp4">
+<video controls preload="metadata">
+<source src="V4.mp4" type="video/mp4">
 Your browser does not support video.
 </video>
 <div class="video-info">
